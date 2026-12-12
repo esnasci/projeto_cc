@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# projeto-1
 
-## Getting Started
+Aplicação web full-stack com **Next.js (App Router)**, **React** e **TypeScript**, estilizada com **TailwindCSS**.
 
-First, run the development server:
+> **Estado atual:** projeto em fase inicial. A estrutura base está configurada e a página principal (`app/page.tsx`) ainda é a tela padrão do `create-next-app`.
+
+## Tecnologias
+
+| Tecnologia | Versão | Uso |
+| --- | --- | --- |
+| [Next.js](https://nextjs.org) | 16.5.1 | Framework (App Router e Turbopack) |
+| [React](https://react.dev) | 19.3.1 | Interface, com Server Components por padrão |
+| [TypeScript](https://www.typescriptlang.org) | 5 | Tipagem estática |
+| [TailwindCSS](https://tailwindcss.com) | 4.3.3 | Estilização |
+| [ESLint](https://eslint.org) | 10 | Análise de código |
+
+A fonte [Geist](https://vercel.com/font) é carregada com `next/font`, e há suporte a tema escuro conforme a preferência do sistema.
+
+### Planejadas (ainda não instaladas)
+
+- [shadcn/ui](https://ui.shadcn.com) para os componentes de interface
+- [React Hook Form](https://react-hook-form.com) e [Zod](https://zod.dev) para formulários e validação
+- [Supabase](https://supabase.com) para autenticação
+
+## Pré-requisitos
+
+- Node.js 20.9 ou superior
+- npm
+
+## Como rodar
 
 ```bash
+git clone https://github.com/esnasci/projeto_cc.git
+cd projeto_cc
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção |
+| `npm run start` | Executa o build de produção |
+| `npm run lint` | Roda o ESLint |
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+.
+├── app/                # Rotas (App Router)
+│   ├── layout.tsx      # Layout raiz
+│   ├── page.tsx        # Página inicial
+│   └── globals.css     # Estilos globais e tema do Tailwind
+├── public/             # Arquivos estáticos
+├── .claude/            # Regras e skills do Claude Code
+├── next.config.ts      # Configuração do Next.js
+├── CLAUDE.md           # Instruções do projeto para o Claude Code
+└── AGENTS.md           # Instruções para agentes de IA
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O `next.config.ts` ativa `cacheComponents` e `partialPrefetching`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Convenções
 
-## Deploy on Vercel
+- Server Components por padrão; `'use client'` somente quando houver hooks, eventos ou APIs do navegador
+- Cada página organiza seu código em `_components/`, `_actions/` (Server Actions) e `_data-access/` (leitura de dados)
+- Componentes reutilizáveis ficam em `components/`
+- Sem `any` explícito e sem CSS inline
+- Nomes de arquivo em kebab-case e componentes em PascalCase
+- Branches `feat/`, `fix/` ou `chore/`, com commits em inglês no imperativo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Segredos ficam em `.env.local`, que não é versionado. Somente variáveis com o prefixo `NEXT_PUBLIC_` chegam ao navegador.
